@@ -1,0 +1,138 @@
+package org.example.vista;
+
+import org.example.dao.AlumnoDAO;
+import org.example.dao.ProfesorDAO;
+import org.example.modelo.Alumno;
+import org.example.modelo.Profesor;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+
+public class Menu {
+    static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
+
+    static AlumnoDAO alumnoDAO = new AlumnoDAO();
+    static ProfesorDAO profesorDAO = new ProfesorDAO();
+
+    public static void inscribir() throws IOException {
+        System.out.println("--- Inscribir Alumno ---");
+        Alumno alumno = new Alumno();
+
+        System.out.println("Número de expediente:");
+        alumno.setExpediente(Integer.parseInt(leer.readLine()));
+
+        System.out.println("Nombre:");
+        alumno.setNombre(leer.readLine());
+
+        System.out.println("Curp:");
+        alumno.setCurp(leer.readLine());
+
+        System.out.println("Grupo:");
+        alumno.setGrupo(leer.readLine());
+
+        System.out.println("Promedio:");
+        alumno.setPromedio(Double.parseDouble(leer.readLine()));
+
+        alumnoDAO.inscribirAlumno(alumno);
+    }
+
+    public static void mostrar() {
+
+        ArrayList<Alumno> alumnos = alumnoDAO.extraerAlumnos();
+        System.out.println("---------------- Lista de Alumnos-------------");
+        for (Alumno alumno : alumnos) {
+            System.out.println(alumno);
+        }
+    }
+
+    public static void actualizar() throws IOException {
+        System.out.println("--- Actualizar Alumno ---");
+        Alumno alumno = new Alumno();
+
+        System.out.println("Numero de expediente:");
+        alumno.setExpediente(Integer.parseInt(leer.readLine()));
+
+        System.out.println("Nombre:");
+        alumno.setNombre(leer.readLine());
+
+        System.out.println("CURP:");
+        alumno.setCurp(leer.readLine());
+
+        System.out.println("Grupo:");
+        alumno.setGrupo(leer.readLine());
+
+        System.out.println("Promedio:");
+        alumno.setPromedio(Double.parseDouble(leer.readLine()));
+
+        alumnoDAO.actualizar(alumno);
+    }
+
+
+    public static void agregarProfesor() throws IOException {
+        System.out.println("--- Agregar Nuevo Profesor ---");
+        Profesor profesor = new Profesor();
+
+        System.out.println("Número de empleado:");
+        profesor.setNumEmpleado(Integer.parseInt(leer.readLine()));
+
+        System.out.println("Nombre:");
+        profesor.setNombre(leer.readLine());
+
+        System.out.println("CURP:");
+        profesor.setCurp(leer.readLine());
+
+        System.out.println("Puesto:");
+        profesor.setPuesto(leer.readLine());
+
+        System.out.println("Sueldo:");
+        profesor.setSueldo(Double.parseDouble(leer.readLine()));
+
+        profesorDAO.agregarProfesor(profesor);
+    }
+
+    public static void darBaja() {
+        System.out.println("dado de baja");
+    }
+
+    public static void buscar() {
+        System.out.println("buscar.");
+    }
+
+    public static void menu() throws IOException {
+        int salir = 0;
+        while (salir != 7) {
+            System.out.println("\n========== MENÚ ==========");
+            System.out.println("1. Inscribir alumno");
+            System.out.println("2. Mostrar alumnos");
+            System.out.println("3. Actualizar un alumno");
+            System.out.println("4. Dar de baja alumno");
+            System.out.println("5. Buscar un alumno");
+            System.out.println("6. Agregar nuevo profesor ");
+            System.out.println("7. Salir");
+            System.out.println("Elige una opción:");
+
+            try {
+                salir = Integer.parseInt(leer.readLine());
+                switch (salir) {
+                    case 1: inscribir(); break;
+                    case 2: mostrar(); break;
+                    case 3: actualizar(); break;
+                    case 4: darBaja(); break;
+                    case 5: buscar(); break;
+                    case 6: agregarProfesor(); break;
+                    case 7:
+                        System.out.println("Has salido correctamente.");
+                        break;
+                    default:
+                        System.out.println("Opción incorrecta. Intenta de nuevo.");
+                        break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Introduce un número válido.");
+                salir = 0;
+            }
+        }
+    }
+}
