@@ -11,6 +11,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 public class Menu {
+
     static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
 
     static AlumnoDAO alumnoDAO = new AlumnoDAO();
@@ -41,7 +42,8 @@ public class Menu {
     public static void mostrar() {
 
         ArrayList<Alumno> alumnos = alumnoDAO.extraerAlumno();
-        System.out.println("---------------- Lista de Alumnos ----------------");
+
+        System.out.println("------------- Lista de Alumnos -------------");
 
         for (Alumno alumno : alumnos) {
             System.out.println(alumno);
@@ -49,7 +51,9 @@ public class Menu {
     }
 
     public static void actualizar() throws IOException {
+
         System.out.println("--- Actualizar Alumno ---");
+
         Alumno alumno = new Alumno();
 
         System.out.println("Número de expediente:");
@@ -71,7 +75,9 @@ public class Menu {
     }
 
     public static void agregarProfesor() throws IOException {
+
         System.out.println("--- Agregar Nuevo Profesor ---");
+
         Profesor profesor = new Profesor();
 
         System.out.println("Número de empleado:");
@@ -96,11 +102,35 @@ public class Menu {
 
         ArrayList<Profesor> profesores = profesorDAO.extraerProfesores();
 
-        System.out.println("--------------- Lista de Profesores ----------------");
+        System.out.println("----------- Lista de Profesores -----------");
 
         for (Profesor profesor : profesores) {
             System.out.println(profesor);
         }
+    }
+
+    public static void actualizarProfesor() throws IOException {
+
+        System.out.println("--- Actualizar Profesor ---");
+
+        Profesor profesor = new Profesor();
+
+        System.out.println("Número de empleado:");
+        profesor.setNumEmpleado(Integer.parseInt(leer.readLine()));
+
+        System.out.println("Nombre:");
+        profesor.setNombre(leer.readLine());
+
+        System.out.println("CURP:");
+        profesor.setCurp(leer.readLine());
+
+        System.out.println("Puesto:");
+        profesor.setPuesto(leer.readLine());
+
+        System.out.println("Sueldo:");
+        profesor.setSueldo(Double.parseDouble(leer.readLine()));
+
+        profesorDAO.actualizar(profesor);
     }
 
     public static void darBaja() {
@@ -112,9 +142,10 @@ public class Menu {
     }
 
     public static void menu() throws IOException {
+
         int salir = 0;
 
-        while (salir != 8) {
+        while (salir != 9) {
 
             System.out.println("\n========== MENÚ ==========");
             System.out.println("1. Inscribir alumno");
@@ -124,13 +155,16 @@ public class Menu {
             System.out.println("5. Buscar un alumno");
             System.out.println("6. Agregar nuevo profesor");
             System.out.println("7. Mostrar profesores");
-            System.out.println("8. Salir");
+            System.out.println("8. Actualizar profesor");
+            System.out.println("9. Salir");
             System.out.println("Elige una opción:");
 
             try {
+
                 salir = Integer.parseInt(leer.readLine());
 
                 switch (salir) {
+
                     case 1:
                         inscribir();
                         break;
@@ -160,6 +194,10 @@ public class Menu {
                         break;
 
                     case 8:
+                        actualizarProfesor();
+                        break;
+
+                    case 9:
                         System.out.println("Has salido correctamente.");
                         break;
 
