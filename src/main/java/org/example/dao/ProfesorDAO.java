@@ -1,18 +1,18 @@
 package org.example.dao;
 
 import org.example.config.Conexion;
-import org.example.config.conexion;
 import org.example.modelo.Profesor;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class ProfesorDAO {
 
     public boolean agregarProfesor(Profesor profesor) {
         boolean insertado = false;
-        String sql = "INSERT INTO maestros (numEmpleado, nombre, curp, puesto, sueldo) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO profesores (numEmpleado, nombre, curp, puesto, sueldo) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection con = Conexion.conectar();
              PreparedStatement stm = con.prepareStatement(sql)) {
@@ -24,9 +24,10 @@ public class ProfesorDAO {
             stm.setDouble(5, profesor.getSueldo());
 
             int filas = stm.executeUpdate();
+
             if (filas > 0) {
                 insertado = true;
-                System.out.println("Nuevo profesor agregado con exito");
+                System.out.println("Nuevo profesor agregado con éxito");
             }
 
         } catch (SQLException err) {
@@ -34,5 +35,33 @@ public class ProfesorDAO {
         }
 
         return insertado;
+    }
+
+    public ArrayList<Profesor> extraerProfesores() {
+        ArrayList<Profesor> profesores = new ArrayList<>();
+        String sql = "SELECT * FROM profesores";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement stm = con.prepareStatement(sql)) {
+
+            ResultSet rs = stm.executeQuery();
+
+            while (rs.next()) {
+                Profesor profesor = new Profesor();
+
+                profesor.setNumEmpleado(rs.getInt("numEmpleado"));
+                profesor.setNombre(rs.getString("nombre"));
+                profesor.setCurp(rs.getString("curp"));
+                profesor.setPuesto(rs.getString("puesto"));
+                profesor.setSueldo(rs.getDouble("sueldo"));
+
+                profesores.add(profesor);
+            }
+
+        } catch (SQLException err) {
+            System.out.println("Error al mostrar profesores: " + err.getMessage());
+        }
+
+        return profesores;
     }
 }

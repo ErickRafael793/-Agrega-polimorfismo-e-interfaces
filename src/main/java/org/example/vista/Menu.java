@@ -21,7 +21,7 @@ public class Menu {
         Alumno alumno = new Alumno();
 
         System.out.println("Número de expediente:");
-        alumno.setExpediente(Integer.parseInt(leer.readLine()));
+        alumno.setNumExpediente(Integer.parseInt(leer.readLine()));
 
         System.out.println("Nombre:");
         alumno.setNombre(leer.readLine());
@@ -40,8 +40,9 @@ public class Menu {
 
     public static void mostrar() {
 
-        ArrayList<Alumno> alumnos = alumnoDAO.extraerAlumnos();
-        System.out.println("---------------- Lista de Alumnos-------------");
+        ArrayList<Alumno> alumnos = alumnoDAO.extraerAlumno();
+        System.out.println("---------------- Lista de Alumnos ----------------");
+
         for (Alumno alumno : alumnos) {
             System.out.println(alumno);
         }
@@ -51,8 +52,8 @@ public class Menu {
         System.out.println("--- Actualizar Alumno ---");
         Alumno alumno = new Alumno();
 
-        System.out.println("Numero de expediente:");
-        alumno.setExpediente(Integer.parseInt(leer.readLine()));
+        System.out.println("Número de expediente:");
+        alumno.setNumExpediente(Integer.parseInt(leer.readLine()));
 
         System.out.println("Nombre:");
         alumno.setNombre(leer.readLine());
@@ -68,7 +69,6 @@ public class Menu {
 
         alumnoDAO.actualizar(alumno);
     }
-
 
     public static void agregarProfesor() throws IOException {
         System.out.println("--- Agregar Nuevo Profesor ---");
@@ -92,6 +92,17 @@ public class Menu {
         profesorDAO.agregarProfesor(profesor);
     }
 
+    public static void mostrarProfesores() {
+
+        ArrayList<Profesor> profesores = profesorDAO.extraerProfesores();
+
+        System.out.println("--------------- Lista de Profesores ----------------");
+
+        for (Profesor profesor : profesores) {
+            System.out.println(profesor);
+        }
+    }
+
     public static void darBaja() {
         System.out.println("dado de baja");
     }
@@ -102,33 +113,61 @@ public class Menu {
 
     public static void menu() throws IOException {
         int salir = 0;
-        while (salir != 7) {
+
+        while (salir != 8) {
+
             System.out.println("\n========== MENÚ ==========");
             System.out.println("1. Inscribir alumno");
             System.out.println("2. Mostrar alumnos");
             System.out.println("3. Actualizar un alumno");
             System.out.println("4. Dar de baja alumno");
             System.out.println("5. Buscar un alumno");
-            System.out.println("6. Agregar nuevo profesor ");
-            System.out.println("7. Salir");
+            System.out.println("6. Agregar nuevo profesor");
+            System.out.println("7. Mostrar profesores");
+            System.out.println("8. Salir");
             System.out.println("Elige una opción:");
 
             try {
                 salir = Integer.parseInt(leer.readLine());
+
                 switch (salir) {
-                    case 1: inscribir(); break;
-                    case 2: mostrar(); break;
-                    case 3: actualizar(); break;
-                    case 4: darBaja(); break;
-                    case 5: buscar(); break;
-                    case 6: agregarProfesor(); break;
+                    case 1:
+                        inscribir();
+                        break;
+
+                    case 2:
+                        mostrar();
+                        break;
+
+                    case 3:
+                        actualizar();
+                        break;
+
+                    case 4:
+                        darBaja();
+                        break;
+
+                    case 5:
+                        buscar();
+                        break;
+
+                    case 6:
+                        agregarProfesor();
+                        break;
+
                     case 7:
+                        mostrarProfesores();
+                        break;
+
+                    case 8:
                         System.out.println("Has salido correctamente.");
                         break;
+
                     default:
                         System.out.println("Opción incorrecta. Intenta de nuevo.");
                         break;
                 }
+
             } catch (NumberFormatException e) {
                 System.out.println("Introduce un número válido.");
                 salir = 0;

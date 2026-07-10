@@ -5,9 +5,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Conexion {
-    private static final String url = "jdbc:mysql://localhost:3306/universidadUt";
+    private static final String url = "jdbc:mysql://localhost:3307/universidadUt";
     private static final String user = "root";
-    private static final String password = "Humbertomm26";
+    private static final String password = "pogg12345";
 
     public static Connection conectar() {
         Connection conexion = null;
