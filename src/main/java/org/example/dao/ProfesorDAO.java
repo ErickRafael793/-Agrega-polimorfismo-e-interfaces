@@ -126,4 +126,37 @@ public class ProfesorDAO {
 
         return eliminado;
     }
+    public Profesor buscarProfesor(int numEmpleado) {
+
+        Profesor profesor = null;
+
+        String sql = "SELECT * FROM profesores WHERE numEmpleado = ?";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement stm = con.prepareStatement(sql)) {
+
+            stm.setInt(1, numEmpleado);
+
+            ResultSet rs = stm.executeQuery();
+
+            if (rs.next()) {
+
+                profesor = new Profesor();
+
+                profesor.setNumEmpleado(rs.getInt("numEmpleado"));
+                profesor.setNombre(rs.getString("nombre"));
+                profesor.setCurp(rs.getString("curp"));
+                profesor.setPuesto(rs.getString("puesto"));
+                profesor.setSueldo(rs.getDouble("sueldo"));
+
+            } else {
+                System.out.println("No existe un profesor con ese número de empleado.");
+            }
+
+        } catch (SQLException err) {
+            System.out.println("Error al buscar profesor: " + err.getMessage());
+        }
+
+        return profesor;
+    }
 }

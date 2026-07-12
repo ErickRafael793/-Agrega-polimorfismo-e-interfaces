@@ -86,6 +86,20 @@ public class Menu {
         alumnoDAO.borrarAlumno(numExpediente);
     }
 
+    public static void buscarAlumno() throws IOException {
+
+        System.out.println("--- Buscar Alumno ---");
+
+        System.out.println("Número de expediente:");
+        int numExpediente = Integer.parseInt(leer.readLine());
+
+        Alumno alumno = alumnoDAO.buscarAlumno(numExpediente);
+
+        if (alumno != null) {
+            System.out.println(alumno);
+        }
+    }
+
     public static void agregarProfesor() throws IOException {
 
         System.out.println("--- Agregar Nuevo Profesor ---");
@@ -155,15 +169,25 @@ public class Menu {
         profesorDAO.borrarProfesor(numEmpleado);
     }
 
-    public static void buscar() {
-        System.out.println("Buscar.");
+    public static void buscarProfesor() throws IOException {
+
+        System.out.println("--- Buscar Profesor ---");
+
+        System.out.println("Número de empleado:");
+        int numEmpleado = Integer.parseInt(leer.readLine());
+
+        Profesor profesor = profesorDAO.buscarProfesor(numEmpleado);
+
+        if (profesor != null) {
+            System.out.println(profesor);
+        }
     }
 
     public static void menu() throws IOException {
 
         int salir = 0;
 
-        while (salir != 10) {
+        while (salir != 11) {
 
             System.out.println("\n========== MENÚ ==========");
             System.out.println("1. Inscribir alumno");
@@ -175,7 +199,8 @@ public class Menu {
             System.out.println("7. Mostrar profesores");
             System.out.println("8. Actualizar profesor");
             System.out.println("9. Dar de baja profesor");
-            System.out.println("10. Salir");
+            System.out.println("10. Buscar profesor");
+            System.out.println("11. Salir");
             System.out.print("Elige una opción: ");
 
             try {
@@ -201,7 +226,7 @@ public class Menu {
                         break;
 
                     case 5:
-                        buscar();
+                        buscarAlumno();
                         break;
 
                     case 6:
@@ -221,6 +246,10 @@ public class Menu {
                         break;
 
                     case 10:
+                        buscarProfesor();
+                        break;
+
+                    case 11:
                         System.out.println("Has salido correctamente.");
                         break;
 
