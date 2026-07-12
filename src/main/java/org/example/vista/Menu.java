@@ -18,7 +18,9 @@ public class Menu {
     static ProfesorDAO profesorDAO = new ProfesorDAO();
 
     public static void inscribir() throws IOException {
+
         System.out.println("--- Inscribir Alumno ---");
+
         Alumno alumno = new Alumno();
 
         System.out.println("Número de expediente:");
@@ -27,7 +29,7 @@ public class Menu {
         System.out.println("Nombre:");
         alumno.setNombre(leer.readLine());
 
-        System.out.println("Curp:");
+        System.out.println("CURP:");
         alumno.setCurp(leer.readLine());
 
         System.out.println("Grupo:");
@@ -74,6 +76,16 @@ public class Menu {
         alumnoDAO.actualizar(alumno);
     }
 
+    public static void borrarAlumno() throws IOException {
+
+        System.out.println("--- Dar de Baja Alumno ---");
+
+        System.out.println("Número de expediente:");
+        int numExpediente = Integer.parseInt(leer.readLine());
+
+        alumnoDAO.borrarAlumno(numExpediente);
+    }
+
     public static void agregarProfesor() throws IOException {
 
         System.out.println("--- Agregar Nuevo Profesor ---");
@@ -102,7 +114,7 @@ public class Menu {
 
         ArrayList<Profesor> profesores = profesorDAO.extraerProfesores();
 
-        System.out.println("----------- Lista de Profesores -----------");
+        System.out.println("------------- Lista de Profesores -------------");
 
         for (Profesor profesor : profesores) {
             System.out.println(profesor);
@@ -133,31 +145,38 @@ public class Menu {
         profesorDAO.actualizar(profesor);
     }
 
-    public static void darBaja() {
-        System.out.println("dado de baja");
+    public static void borrarProfesor() throws IOException {
+
+        System.out.println("--- Dar de Baja Profesor ---");
+
+        System.out.println("Número de empleado:");
+        int numEmpleado = Integer.parseInt(leer.readLine());
+
+        profesorDAO.borrarProfesor(numEmpleado);
     }
 
     public static void buscar() {
-        System.out.println("buscar.");
+        System.out.println("Buscar.");
     }
 
     public static void menu() throws IOException {
 
         int salir = 0;
 
-        while (salir != 9) {
+        while (salir != 10) {
 
             System.out.println("\n========== MENÚ ==========");
             System.out.println("1. Inscribir alumno");
             System.out.println("2. Mostrar alumnos");
-            System.out.println("3. Actualizar un alumno");
+            System.out.println("3. Actualizar alumno");
             System.out.println("4. Dar de baja alumno");
-            System.out.println("5. Buscar un alumno");
-            System.out.println("6. Agregar nuevo profesor");
+            System.out.println("5. Buscar alumno");
+            System.out.println("6. Agregar profesor");
             System.out.println("7. Mostrar profesores");
             System.out.println("8. Actualizar profesor");
-            System.out.println("9. Salir");
-            System.out.println("Elige una opción:");
+            System.out.println("9. Dar de baja profesor");
+            System.out.println("10. Salir");
+            System.out.print("Elige una opción: ");
 
             try {
 
@@ -178,7 +197,7 @@ public class Menu {
                         break;
 
                     case 4:
-                        darBaja();
+                        borrarAlumno();
                         break;
 
                     case 5:
@@ -198,6 +217,10 @@ public class Menu {
                         break;
 
                     case 9:
+                        borrarProfesor();
+                        break;
+
+                    case 10:
                         System.out.println("Has salido correctamente.");
                         break;
 

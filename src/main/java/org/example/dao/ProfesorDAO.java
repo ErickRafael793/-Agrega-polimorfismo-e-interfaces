@@ -39,7 +39,9 @@ public class ProfesorDAO {
     }
 
     public ArrayList<Profesor> extraerProfesores() {
+
         ArrayList<Profesor> profesores = new ArrayList<>();
+
         String sql = "SELECT * FROM profesores";
 
         try (Connection con = Conexion.conectar();
@@ -48,6 +50,7 @@ public class ProfesorDAO {
             ResultSet rs = stm.executeQuery();
 
             while (rs.next()) {
+
                 Profesor profesor = new Profesor();
 
                 profesor.setNumEmpleado(rs.getInt("numEmpleado"));
@@ -67,6 +70,7 @@ public class ProfesorDAO {
     }
 
     public boolean actualizar(Profesor profesor) {
+
         boolean actualizado = false;
 
         String sql = "UPDATE profesores SET nombre = ?, curp = ?, puesto = ?, sueldo = ? WHERE numEmpleado = ?";
@@ -94,5 +98,32 @@ public class ProfesorDAO {
         }
 
         return actualizado;
+    }
+
+    public boolean borrarProfesor(int numEmpleado) {
+
+        boolean eliminado = false;
+
+        String sql = "DELETE FROM profesores WHERE numEmpleado = ?";
+
+        try (Connection con = Conexion.conectar();
+             PreparedStatement stm = con.prepareStatement(sql)) {
+
+            stm.setInt(1, numEmpleado);
+
+            int registrosAfectados = stm.executeUpdate();
+
+            if (registrosAfectados > 0) {
+                eliminado = true;
+                System.out.println("Profesor eliminado correctamente");
+            } else {
+                System.out.println("El número de empleado no existe");
+            }
+
+        } catch (SQLException err) {
+            System.out.println("Error al eliminar profesor: " + err.getMessage());
+        }
+
+        return eliminado;
     }
 }
