@@ -1,16 +1,17 @@
 package org.example.modelo;
 
-public class PersonaUt {
+public abstract class PersonaUt {
+
     private String nombre;
     private String curp;
 
-    public PersonaUt(){
+    public PersonaUt() {
 
     }
 
     public PersonaUt(String nombre, String curp) {
-     setNombre(nombre);
-     setCurp(curp);
+        setNombre(nombre);
+        setCurp(curp);
     }
 
     public String getNombre() {
@@ -18,10 +19,10 @@ public class PersonaUt {
     }
 
     public void setNombre(String nombre) {
-        if(nombre != null && !nombre.trim().isEmpty()){
+        if (nombre != null && !nombre.trim().isEmpty()) {
             this.nombre = nombre;
-        }else{
-            System.out.println("Dato Invalido ");
+        } else {
+            System.out.println("Dato inválido");
         }
     }
 
@@ -30,15 +31,19 @@ public class PersonaUt {
     }
 
     public void setCurp(String curp) {
-        if(curp != null && curp.trim().length() == 18 && !curp.isBlank()){
+        if (curp != null && curp.trim().length() == 18 && !curp.isBlank()) {
             this.curp = curp;
-        }else{
-            System.out.println("CURP invalido");
+        } else {
+            System.out.println("CURP inválido");
         }
     }
+
+    public abstract String mostrarTipoPersona();
+
     @Override
-    public String toString(){
-        return "Nombre: "+getNombre()+"\n"+
-                "Curp: "+getCurp();
+    public String toString() {
+        return "Tipo de Persona: " + mostrarTipoPersona() + "\n" +
+                "Nombre: " + getNombre() + "\n" +
+                "CURP: " + getCurp();
     }
 }

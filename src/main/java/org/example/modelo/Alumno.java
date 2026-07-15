@@ -1,6 +1,6 @@
 package org.example.modelo;
 
-public class Alumno extends PersonaUt {
+public class Alumno extends PersonaUt implements Ensenable, Evaluable{
 private int numExpediente;
 private String grupo;
 private double promedio;
@@ -59,12 +59,27 @@ public Alumno(){}
 
         }
     @Override
-    public String toString(){
-        return "Numero de Expediente: "+getNumExpediente()+"\n"+
-                super.toString()+"\n"+
-                "Grupo: "+getGrupo()+"\n"+
-                "Promedio: "+getPromedio()+"\n"+
+    public String toString() {
+
+        return super.toString() + "\n" +
+                "Número de Expediente: " + getNumExpediente() + "\n" +
+                "Grupo: " + getGrupo() + "\n" +
+                "Promedio: " + getPromedio() + "\n" +
                 "=====================================";
 
+    }
+    @Override
+    public String mostrarTipoPersona() {
+        return "Alumno";
+    }
+
+    @Override
+    public String aprender() {
+        return "El alumno está aprendiendo.";
+    }
+
+    @Override
+    public String recibirEvaluacion() {
+        return "El alumno recibió una evaluación.";
     }
 }
